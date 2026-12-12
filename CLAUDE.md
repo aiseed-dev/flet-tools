@@ -19,7 +19,11 @@ Flet を使わない Flutter の部品。Flutter の部品は 2026-12-12 に発�
 - まとめての確かめは `python checks/check.py`(引数なしで全部。入っている Flet で、試しのアプリ
   checks/app を flet build linux で組み、Python の読み込み、Dart の flutter analyze と flutter test)。
   GitHub では check.yml が、main への push、プルリクエスト、毎週月曜の朝に最新の Flet で同じ物を動かす。
-  Flet の拡張を足したら checks/app にも並べ、check.py の APP_MARKS に印を足す
+  Flet の拡張を足したら checks/app にも並べ、check.py の APP_MARKS に印を足す。aiai-tools の
+  checks/check.py も同じ決まりで作ってある(呼び方 `check.py [what ...]`、引数なしで全部、動かす前に
+  `$ コマンド   (場所)`、失敗しても続けて最後の行は「全部通った」か「通らなかった: …」、終わりのコード 0 か 1、
+  外の道具の道は引数と環境変数、出た物はリポジトリに残さない、check.yml は同じ時に動く)。この決まりを
+  変えるときは、aiai-tools の管理者に知らせる(向こうも同じ取り決め。2026-12-12)
 - ダウンロード(pip、conda、cargo、npm、Flutter の SDK と pub)は、名前、出どころ、大きさを伝えて許しを得てからにする
 - push、PyPI の登録、タグの push は発注者がする。コミットまでで止める。コミットは触ったファイルだけを
   名前で指定する
@@ -56,9 +60,9 @@ flet-printing は、2026-10-18 に発注者の指示で、aiseed-dev/flet-printi
 
 - flet-gpumap 0.1.0 を PyPI に出した(2026-11-08、タグ flet-gpumap-v0.1.0 で publish-flet-gpumap.yml が
   出した)。Trusted Publishing は発注者が登録した。GitHub の environment `pypi` は、最初の実行で GitHub が作った
-  知らせた先: 「Weather アプリ開発」(2026-11-08)。まだ知らせていない(その日は動いていなかった): 「aiaiの管理者」
-  (aiai の紹介ページにパッケージの節を足す)、aiai-tools のセッション(packages/flet-gpumap と
-  publish-flet-gpumap.yml を消す)
+  知らせた先: 「Weather アプリ開発」(2026-11-08)、aiai-tools の管理者(2026-12-12。packages/flet-gpumap と
+  publish-flet-gpumap.yml を消した、d34458d)。まだ知らせていない: 「aiaiの管理者」(aiai の紹介ページに
+  パッケージの節を足す)
 - flet-printing 0.3.0(Flet 1.1)を PyPI に出した(2026-11-08、タグ flet-printing-v0.3.0)。PdfPreview の
   画面は発注者が見て確かめた。Publishing には前のリポジトリの登録(aiseed-dev/flet-printing、publish.yml)が
   まだ残っている。前のリポジトリをアーカイブにするときに消す(発注者)
