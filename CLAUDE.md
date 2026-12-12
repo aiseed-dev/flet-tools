@@ -1,21 +1,41 @@
 # このリポジトリで作業するときの決まり
 
-flet-tools は、Flet のパッケージを置くリポジトリです(Flet の拡張と、Flet のアプリで使う部品)。Flet の
+flet-tools は、Flet と Flutter のパッケージを置くリポジトリです(Flet の拡張、Flet のアプリで使う部品、
+Flet を使わない Flutter の部品。Flutter の部品は 2026-12-12 に発注者が足した)。Flet・Flutter の
 物でないパッケージは、ここには置かず、aiai-tools(aiseed-dev/aiai-tools の packages/)に置きます
-(2026-10-18 に発注者が決めた)。新しいパッケージの相談が来て Flet の物でなければ、aiai-tools の
+(2026-10-18 に発注者が決めた)。新しいパッケージの相談が来て Flet・Flutter の物でなければ、aiai-tools の
 セッションに回します。会社や団体のためのスキルも aiai-tools に置きます(2026-10-16 に発注者が決めた)。
 書き方と作業の進め方は aiai-tools の CLAUDE.md と同じで、ここには違う所だけを書きます。
 
-- パッケージは、一番上のフォルダーに 1 つずつ置く。どれも MIT
+- Flet のパッケージ(PyPI に出す)は、一番上のフォルダーに 1 つずつ置く。どれも MIT
+- Flutter の部品(Flet を使わない Dart のパッケージ。pub.dev に出す)は `flutter/<名前>/` に置く。名前は
+  pub.dev の名前(小文字と _)。これも MIT。pub.dev は CHANGELOG.md と LICENSE を求めるので、必ず置く。
+  試験は `flutter test`(test/ に置く)。公開は下の「Flutter の部品を pub.dev に出す」
 - パッケージでない、写して使う雛形と文書は `recipes/<名前>/` に置く(2026-10-18 に発注者が決めた)。
   PyPI には出さない。これも MIT。試験は標準ライブラリの unittest で、そのフォルダーの中で動かす
 - 公開はパッケージごと。タグは `<パッケージ>-v<版>`、ワークフローは `.github/workflows/publish-<パッケージ>.yml`
 - 版を上げたら、そのパッケージの CHANGELOG.md(あれば)を直す
 - 試験は、パッケージのフォルダーの中で動かす
-- ダウンロード(pip、conda、cargo、npm)は、名前、出どころ、大きさを伝えて許しを得てからにする
+- まとめての確かめは `python checks/check.py build python dart`(入っている Flet で、試しのアプリ
+  checks/app を flet build linux で組み、Python の読み込み、Dart の flutter analyze と flutter test)。
+  GitHub では check.yml が、main への push、プルリクエスト、毎週月曜の朝に最新の Flet で同じ物を動かす。
+  Flet の拡張を足したら checks/app にも並べ、check.py の APP_MARKS に印を足す
+- ダウンロード(pip、conda、cargo、npm、Flutter の SDK と pub)は、名前、出どころ、大きさを伝えて許しを得てからにする
 - push、PyPI の登録、タグの push は発注者がする。コミットまでで止める。コミットは触ったファイルだけを
   名前で指定する
 - 秘密の値(PyPI のトークンなど)は、依頼にもリポジトリにも入れない
+
+## Flutter の部品を pub.dev に出す
+
+まだ 1 つも無い。最初の物を入れるときに、次のとおりにする。
+
+- 最初の版だけは、pub.dev の決まりで手で出す(`flutter pub publish`。発注者のアカウントで)
+- 2 つ目の版からはタグで出す。pub.dev の Admin → Automated publishing で、リポジトリ `aiseed-dev/flet-tools`、
+  タグの形 `<名前>-v{{version}}` を登録する(発注者)。ワークフローは `.github/workflows/publish-<名前>.yml`。
+  dart-lang/setup-dart の出来合いの publish.yml は Dart だけの物なので使わず、`dart-lang/setup-dart@v1`
+  (pub.dev への認証)、`subosito/flutter-action@v2`、`flutter pub publish --force` の順にする。
+  `permissions: id-token: write` が要る
+- タグの版と pubspec.yaml の version が違うと、pub.dev が受け付けない
 
 ## 移した元(2026-10-16)
 

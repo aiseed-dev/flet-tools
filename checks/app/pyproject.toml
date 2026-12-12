@@ -1,0 +1,17 @@
+# flet-tools の拡張を、入っている Flet で組んで動かす試しのアプリ(checks/check.py が使う)。
+# 拡張は PyPI からではなく、このリポジトリの中の物を使う。
+[project]
+name = "check-app"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["flet", "flet-gpumap", "flet-printing"]
+
+[tool.flet]
+product = "check-app"
+
+[tool.flet.app]
+path = "src"
+
+[tool.flet.dev_packages]
+flet-gpumap = "../../flet-gpumap"
+flet-printing = "../../flet-printing"

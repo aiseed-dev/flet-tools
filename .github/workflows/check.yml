@@ -1,0 +1,50 @@
+name: check
+
+# 最新の Flet(手で動かすときは版を選べる)で、Flet の拡張と Flutter の部品を確かめる:
+# 試しのアプリ checks/app を flet build linux で組み、Python の読み込みと、Dart の
+# flutter analyze(test/ があれば flutter test)を通す。中身は checks/check.py で、手元でも同じ物が動く。
+# Flet が上がって拡張が壊れたら、毎週の実行で気づく。
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 21 * * 0"   # 毎週月曜 6:00(日本の時刻)
+  workflow_dispatch:
+    inputs:
+      flet_version:
+        description: "Flet の版(空なら最新)"
+        required: false
+        default: ""
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Flet を入れる
+        env:
+          FLET_VERSION: ${{ inputs.flet_version }}
+        run: |
+          python -m pip install "flet${FLET_VERSION:+==$FLET_VERSION}" "flet-cli${FLET_VERSION:+==$FLET_VERSION}"
+          flet --version
+
+      # 要る物の一覧は Flet 自身が持っている(Flet の版と揃う)
+      - name: Linux の組み立てに要る物
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y $(flet --version --json | python -c "import json,sys; print(' '.join(json.load(sys.stdin)['linux_dependencies']))")
+
+      # 先に組む: flet-cli が、その版の Flutter を ~/flutter/<版> に入れる
+      - name: 試しのアプリを組む
+        run: python checks/check.py build
+
+      - name: Python と Dart
+        run: python checks/check.py python dart
