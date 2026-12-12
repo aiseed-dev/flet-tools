@@ -52,7 +52,7 @@ Python の読み込みと、Dart の `flutter analyze`(`test/` があれば `flu
 `check.yml` が、main への push、プルリクエスト、毎週月曜の朝に、最新の Flet でこれを動かします。手元では:
 
 ```bash
-python checks/check.py build python dart
+python checks/check.py   # 全部。build、python、dart の一部だけも選べる
 ```
 
 | パッケージ | 対応する Flet |

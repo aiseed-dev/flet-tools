@@ -1,5 +1,6 @@
 """flet-tools の確かめ。手元でも GitHub Actions(.github/workflows/check.yml)でも、同じこれを動かす。
 
+    python checks/check.py                 # 全部(build、python、dart)
     python checks/check.py python dart     # 入っている Flet で、Python の読み込みと Dart の analyze・test
     python checks/check.py build           # 試しのアプリ(checks/app)を flet build linux で組む
     python checks/check.py build --run 30  # 組んだアプリを 30 秒動かし、部品が出たかを見る(画面が要る)
@@ -27,6 +28,7 @@ ROOT = Path(__file__).resolve().parent.parent
 APP = ROOT / "checks" / "app"
 # 試しのアプリが、部品が出たときに書く印
 APP_MARKS = ["page built", "gpumap ready"]
+WHAT = ["build", "python", "dart"]
 
 
 def flet_extensions() -> list[Path]:
@@ -118,11 +120,12 @@ def check_build(run_seconds: int) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="flet-tools の確かめ")
-    parser.add_argument("what", nargs="+", choices=["python", "dart", "build"])
+    parser.add_argument("what", nargs="*", choices=WHAT, help="確かめる物(無ければ全部)")
     parser.add_argument("--flutter", help="使う flutter の道(既定は flet-cli が使う版)")
     parser.add_argument("--run", type=int, default=0, metavar="SECONDS",
                         help="build の後、組んだアプリを動かして部品が出たかを見る秒数")
     args = parser.parse_args(argv)
+    args.what = args.what or WHAT
     failed: list[str] = []
     if "build" in args.what:  # 先に組む: flet-cli が要る版の Flutter を入れる
         failed += check_build(args.run)

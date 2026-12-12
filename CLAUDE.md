@@ -16,7 +16,7 @@ Flet を使わない Flutter の部品。Flutter の部品は 2026-12-12 に発�
 - 公開はパッケージごと。タグは `<パッケージ>-v<版>`、ワークフローは `.github/workflows/publish-<パッケージ>.yml`
 - 版を上げたら、そのパッケージの CHANGELOG.md(あれば)を直す
 - 試験は、パッケージのフォルダーの中で動かす
-- まとめての確かめは `python checks/check.py build python dart`(入っている Flet で、試しのアプリ
+- まとめての確かめは `python checks/check.py`(引数なしで全部。入っている Flet で、試しのアプリ
   checks/app を flet build linux で組み、Python の読み込み、Dart の flutter analyze と flutter test)。
   GitHub では check.yml が、main への push、プルリクエスト、毎週月曜の朝に最新の Flet で同じ物を動かす。
   Flet の拡張を足したら checks/app にも並べ、check.py の APP_MARKS に印を足す
