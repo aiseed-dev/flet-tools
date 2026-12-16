@@ -4,6 +4,9 @@ import 'package:flet/flet.dart';
 // Material, MaterialLocalizations), which the SDK widgets do not see. So this
 // control supplies the SDK ones itself, with colors taken from the app's
 // current material_ui theme. Drop this once printing moves to material_ui.
+// Flutter 3.50 (Flet 1.2) marks the SDK's Material library deprecated; it is
+// still what printing needs, so the warning is silenced here on purpose.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart' as sdk;
 import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart' as mui;
