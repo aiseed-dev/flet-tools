@@ -25,8 +25,10 @@ Flet を使わない Flutter の部品。Flutter の部品は 2026-12-12 に発�
   外の道具の道は引数と環境変数、出た物はリポジトリに残さない、check.yml は同じ時に動く)。この決まりを
   変えるときは、aiai-tools の管理者に知らせる(向こうも同じ取り決め。2026-12-12)
 - ダウンロード(pip、conda、cargo、npm、Flutter の SDK と pub)は、名前、出どころ、大きさを伝えて許しを得てからにする
-- push、PyPI の登録、タグの push は発注者がする。コミットまでで止める。コミットは触ったファイルだけを
-  名前で指定する
+- push、タグの push(公開)は、発注者に頼まれたらする。頼まれなければコミットまでで止める。頼まれたのは
+  その件だけで、次の件にはまた頼まれてからにする(2026-12-26 に発注者が決めた)。PyPI と pub.dev での
+  登録(Trusted Publishing、Automated publishing)は発注者のアカウントでするので、発注者がする。
+  コミットは触ったファイルだけを名前で指定する
 - 秘密の値(PyPI のトークンなど)は、依頼にもリポジトリにも入れない
 
 ## Flutter の部品を pub.dev に出す
@@ -56,7 +58,7 @@ flet-printing は、2026-10-18 に発注者の指示で、aiseed-dev/flet-printi
 (6 つのコミットを flet-printing/ の下に移して merge。タグ v0.2.0 は取り込んでいない。GitHub の元には残る)。
 手元の ~/dev/flet-printing は消した。これからは、ここだけで直す。
 
-## 公開の様子(2026-11-08 時点)
+## 公開の様子(2026-12-26 時点)
 
 - flet-gpumap 0.1.0 を PyPI に出した(2026-11-08、タグ flet-gpumap-v0.1.0 で publish-flet-gpumap.yml が
   出した)。Trusted Publishing は発注者が登録した。GitHub の environment `pypi` は、最初の実行で GitHub が作った
@@ -67,6 +69,14 @@ flet-printing は、2026-10-18 に発注者の指示で、aiseed-dev/flet-printi
   画面は発注者が見て確かめた。Publishing には前のリポジトリの登録(aiseed-dev/flet-printing、publish.yml)が
   まだ残っている。前のリポジトリをアーカイブにするときに消す(発注者)
 - 動いたら、GitHub の aiseed-dev/flet-printing の README に移った先を書いてアーカイブにする(発注者)
+- flet-printing 0.3.1 を PyPI に出した(2026-12-26、タグ flet-printing-v0.3.1。発注者に頼まれて push と
+  タグを打った)。printing 5.16.0(2026-12-18)で、Linux で組んだアプリが起動しなくなったため、printing を
+  5.15 に留めた。printing 5.16 は PDFium を libpdfium_printing.so(中の名前は libpdfium.so)として同梱し、
+  Flet の Linux の雛形は同梱物をアプリ本体につなぐので、本体が libpdfium.so を探して止まる(Flet 1.1 も
+  1.2 も同じ)。Flet か printing で直ったら、留めを外す。printing 6.0.0 は material_ui に移った
+  (material_ui ^1.13.0)ので、そのときに PdfPreview を包んでいる Flutter 本体の Material も外せる
+- Flet 1.2.0(2026-12-24、Flutter 3.50.4)で、2 つの拡張とも確かめた(2026-12-26、手元)。check.yml は
+  アプリを組むだけで動かさないので、起動しない件は GitHub の check では見つからなかった
 
 weather(「Weather アプリ開発」のセッション)からの部品(2026-10-18 に相談して決めた):
 
@@ -82,4 +92,4 @@ weather(「Weather アプリ開発」のセッション)からの部品(2026-10-
 
 - flet-gpumap: weather の flet-gpufield から改名(Python と Dart のパッケージ名、シェーダーの道)。部品の名前
   GpuField はそのまま。weather の動く地図で、Linux と Web の組み立てと Web での表示を確かめた(2026-10-14)
-- flet-printing: PyPI の 0.2.0(Flet 0.85 用)。0.3.0 で Flet 1.1 に合わせた。使っている所: officework の sample/flet_insatsu、pykobo の README
+- flet-printing: PyPI の 0.2.0(Flet 0.85 用)。0.3.0 で Flet 1.1 に合わせた。0.3.1 で printing を 5.15 に留めた。使っている所: officework の sample/flet_insatsu、pykobo の README
