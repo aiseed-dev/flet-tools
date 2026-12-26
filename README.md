@@ -27,6 +27,16 @@ PyPI には出しません。使うアプリのリポジトリに写して、名
   Flet で作った、気象の予報を見るデスクトップアプリです。
   - 地図は、flet-gpumap の前身の flet-gpufield で描いています。flet-gpumap に切り替える予定です。
   - recipes/flet-windows-release は、このアプリの Windows 版の配り方から作りました。
+- office の見本 [sample/flet_print](https://github.com/aiseed-dev/office/tree/main/sample/flet_print):
+  officework で作った PDF を、flet-printing で印刷します。
+
+## 関連
+
+- [flet-office](https://github.com/aiseed-dev/office/tree/main/flet-office)([PyPI](https://pypi.org/project/flet-office/)、
+  [図での紹介](https://github.com/aiseed-dev/office/blob/main/docs/ja/flet-office-intro.adoc)):
+  Flet のアプリに、文書(docx・odt・adoc)、表計算(xlsx・ods・csv)、書き込める帳票を、印刷と同じ見た目で
+  表示する部品(Doc・Sheet・Form)です。[aiseed-dev/office](https://github.com/aiseed-dev/office) にあり、
+  ライセンスは AGPL-3.0-or-later です(このリポジトリの MIT とは違います)。
 
 Flet・Flutter の物でないパッケージ(cf-publish、nc4rs など)は [aiai-tools](https://github.com/aiseed-dev/aiai-tools)
 の packages/ に置きます。会社や団体のためのスキルも aiai-tools、個人のための物は

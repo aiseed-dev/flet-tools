@@ -92,4 +92,4 @@ weather(「Weather アプリ開発」のセッション)からの部品(2026-10-
 
 - flet-gpumap: weather の flet-gpufield から改名(Python と Dart のパッケージ名、シェーダーの道)。部品の名前
   GpuField はそのまま。weather の動く地図で、Linux と Web の組み立てと Web での表示を確かめた(2026-10-14)
-- flet-printing: PyPI の 0.2.0(Flet 0.85 用)。0.3.0 で Flet 1.1 に合わせた。0.3.1 で printing を 5.15 に留めた。使っている所: officework の sample/flet_insatsu、pykobo の README
+- flet-printing: PyPI の 0.2.0(Flet 0.85 用)。0.3.0 で Flet 1.1 に合わせた。0.3.1 で printing を 5.15 に留めた。使っている所: officework の sample/flet_insatsu、office の sample/flet_print(README の「この部品で作ったアプリ」に載せた)、pykobo の README。README の「関連」に flet-office(office リポジトリ、AGPL。flet-tools の部品は使っていない)を載せた(2026-12-27、office の管理者に聞いた。版の番号と「移す予定」は書かない)
