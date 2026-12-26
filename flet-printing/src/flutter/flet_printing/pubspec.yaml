@@ -1,6 +1,6 @@
 name: flet_printing
 description: Native print dialog / share sheet for Flet apps (wraps the printing package)
-version: 0.3.0
+version: 0.3.1
 publish_to: none
 
 environment:
@@ -13,7 +13,10 @@ dependencies:
   flutter:
     sdk: flutter
 
-  printing: ^5.15.1
+  # printing 5.16 bundles its PDFium as libpdfium_printing.so (soname libpdfium.so);
+  # flet build links every plugin library into the Linux app, which then looks for
+  # libpdfium.so and does not start. Stay on 5.15 until that is sorted out.
+  printing: ">=5.15.1 <5.16.0"
 
 dev_dependencies:
   flutter_test:

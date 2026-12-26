@@ -57,8 +57,8 @@ python checks/check.py   # 全部。build、python、dart の一部だけも選�
 
 | パッケージ | 対応する Flet |
 |---|---|
-| flet-gpumap | 1.0.4 から 1.x |
-| flet-printing | 0.3.0 は 1.1 から(0.2.0 は 0.85) |
+| flet-gpumap | 1.0.4 から 1.x(1.1 と 1.2 で確かめた) |
+| flet-printing | 0.3.1 は 1.1 から(1.1 と 1.2 で確かめた)。0.3.0 は Linux で組むと起動しない(printing 5.16 のため)。0.2.0 は 0.85 |
 
 ## ライセンス
 

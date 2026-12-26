@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.3.1 (2026-12-26)
+
+- **Linux apps start again.** `printing` 5.16.0 (2026-12-18) bundles its PDFium
+  as `libpdfium_printing.so`, whose soname is still `libpdfium.so`. `flet build
+  linux` links every plugin library into the app, so a new build looked for
+  `libpdfium.so` and stopped at launch ("cannot open shared object file"), with
+  Flet 1.1 and 1.2 alike. 0.3.1 stays on `printing` 5.15 (`>=5.15.1 <5.16.0`)
+  until that is sorted out.
+- Checked with Flet 1.2.0 (Flutter 3.50.4) as well as 1.1. `flutter analyze` no
+  longer reports the SDK Material import that `PdfPreview` still needs, which
+  Flutter 3.50 marks deprecated.
+
 ## 0.3.0 (2026-11-08)
 
 - **Flet 1.1.** Requires `flet>=1.1.0` (Dart `flet: ^1.1.0`, Flutter 3.47).
