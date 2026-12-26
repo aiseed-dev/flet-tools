@@ -100,7 +100,16 @@ def check_dart(flutter: str) -> list[str]:
 
 def check_build(run_seconds: int) -> list[str]:
     flet = shutil.which("flet") or str(Path(sys.executable).parent / "flet")
-    if not run([flet, "build", "linux", "--yes", "--log-format", "plain"], APP):
+    # flet build は dev_packages の拡張をその場で pip に組ませ、build/ と *.egg-info を残す。
+    # 前から無かった物は、組んだ後に消す(wheel に紛れ込まないように)
+    leftovers = [p for ext in flet_extensions() for p in [ext / "build", *ext.glob("src/*.egg-info")]]
+    before = {p for p in leftovers if p.exists()}
+    ok = run([flet, "build", "linux", "--yes", "--log-format", "plain"], APP)
+    for ext in flet_extensions():
+        for p in [ext / "build", *ext.glob("src/*.egg-info")]:
+            if p not in before:
+                shutil.rmtree(p, ignore_errors=True)
+    if not ok:
         return ["build checks/app"]
     if not run_seconds:
         return []
